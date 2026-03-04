@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ziekte Identificatie App</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <script>
+        
+        function diagnoseBepalen() 
+        {
+            const symptomen = ["misselijk", "hoofdpijn", "vermoeid", "koorts", "buikpijn"]
+
+            let symptoom1 = document.getElementById("symptoom1").value;
+            let symptoom2 = document.getElementById("symptoom2").value;
+            let symptoom3 = document.getElementById("symptoom3").value;
+            const overeenkomendeSymptomen = [];
+
+            if (symptoom1 != "" && symptoom2 != "" && symptoom3 != "" && leeftijd != ""){
+
+                for (let i = 0; i < symptomen.length; i ++) 
+                {
+                    if (symptoom1.toLowerCase() == symptomen[i])
+                    {
+                        overeenkomendeSymptomen.push(symptoom1);
+                    }
+                    else if (symptoom2.toLowerCase() == symptomen[i])
+                    {
+                        overeenkomendeSymptomen.push(symptoom2);
+                    }
+                    else if (symptoom3.toLowerCase() == symptomen[i])
+                    {
+                        overeenkomendeSymptomen.push(symptoom3);
+                    }
+                }
+
+                let leeftijd = document.getElementById("leeftijd").value;
+
+                if (leeftijd < 18)
+                {
+                    if (overeenkomendeSymptomen.length < 3){
+                        document.getElementById("waarschuwing").innerHTML = "Je bent gezond";
+                    }
+                    else if (overeenkomendeSymptomen.length >= 3 || overeenkomendeSymptomen.length <= 5){
+                        document.getElementById("waarschuwing").innerHTML = "Je bent ziek!";
+                    }
+                }
+                else if (leeftijd >= 18)
+                {
+                    if (overeenkomendeSymptomen.length < 2){
+                        document.getElementById("waarschuwing").innerHTML = "U bent gezond";
+                    }
+                    else if (overeenkomendeSymptomen.length >= 2 || overeenkomendeSymptomen.length <= 5){
+                        document.getElementById("waarschuwing").innerHTML = "U bent ziek!";
+                    }
+                }
+
+                document.getElementById("diagnose").innerHTML = overeenkomendeSymptomen.toString().toUpperCase();
+
+            }
+            else{
+                document.getElementById("diagnose").innerHTML = "ongeldige waarde(s)";
+            }
+        }
+
+    </script>
+</head>
+<body>
+    Wat is uw naam?: <input type="text" id="naam"/><br><br>
+    Wat is uw leeftijd?: <input type="text" id="leeftijd"/><br><br>
+    Wat zijn uw symptomen?: <br>
+    <input type="text" id="symptoom1"/><br><br>
+    <input type="text" id="symptoom2"/><br><br>
+    <input type="text" id="symptoom3"/><br><br>
+
+    <button onclick="diagnoseBepalen()">diagnose</button>
+
+    <div id="waarschuwing"></div>
+    <div id="diagnose"></div>
+
+    <br><a href="../../index.html"><button>Terug naar opdrachten</button></a>
+</body>
+</html>

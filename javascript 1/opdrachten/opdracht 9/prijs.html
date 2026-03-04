@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Totaalprijs</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <script>
+        function totaalPrijsBerekenen()
+        {
+            let prijs = document.getElementById("prijsInvoer").value;
+            let aantalProducten = document.getElementById("aantalProductenInvoer").value;
+            let totaal = parseFloat(prijs) * parseFloat(aantalProducten);
+            document.getElementById("totaalPrijs").innerHTML = "Totaalprijs: € " + totaal;
+        }
+    </script>
+</head>
+<body>
+    Prijs van het artikel: € <input type="text" id="prijsInvoer"/><br><br>
+    Aantal artikelen: <input type="text" id="aantalProductenInvoer"/><br><br>
+    <button id="knop" onclick="totaalPrijsBerekenen()">Bereken</button>
+    <hr>
+    <div id="totaalPrijs"></div>
+
+    <style>
+        body{
+            border: 2px solid black;
+            width: 350px;
+            height: 140px;
+            padding: 5px;
+        }
+    </style>
+
+<br><a style="font-size: larger;" href="../../index.html"><button>Terug naar opdrachten</button></a>
+</body>
+</html>

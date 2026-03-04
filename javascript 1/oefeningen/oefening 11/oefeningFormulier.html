@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <link rel="stylesheet" href="../../styles.css">
+    <script>
+        "use strict";
+        function controleer()
+        {
+            let waarde = document.getElementById("invoer").value;
+            if (waarde == "")
+            {
+                document.getElementById("uitvoer").innerHTML = "Niks ingevuld";
+            }
+            else
+            {
+                document.getElementById("uitvoer").innerHTML = "Hallo, " + waarde;
+            }
+        }
+    </script>
+</head>
+<body>
+    Naam: <input type="text" id="invoer"/><br/><br/>
+    <button id="knop" onclick="controleer()">KLIK</button><br/><br/>
+    <div id="uitvoer"></div>
+
+    <br><a style="font-size: larger;" href="../../index.html"><button>Terug naar opdrachten</button></a>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>leeftijd</title>
+    <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+    <script>
+        let leeftijd = window.prompt("Hoe oud ben je?")
+        if (leeftijd > 0 && leeftijd < 1){
+            document.write("baby")
+        }
+        else if (leeftijd >= 1 && leeftijd <3){
+            document.write("peuter")
+        }
+        else if (leeftijd >= 3 && leeftijd < 6){
+            document.write("kleuter")
+        }
+        else if (leeftijd >= 6 && leeftijd < 12){
+            document.write("kind")
+        }
+        else if (leeftijd >= 12 && leeftijd < 16){
+            document.write("puber")
+        }
+        else if (leeftijd >= 16 && leeftijd < 21){
+            document.write("adolescent")
+        }
+        else if (leeftijd >= 21 && leeftijd < 110){
+            document.write("volwassene")
+        }
+        else{
+            document.write("verkeerde invoer")
+        }
+    </script>
+
+<br><a style="font-size: larger;" href="../../index.html"><button>Terug naar opdrachten</button></a>
+</body>
+</html>

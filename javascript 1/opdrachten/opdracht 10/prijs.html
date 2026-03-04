@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Totaalprijs</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <script>
+        function totaalPrijsBerekenen()
+        {
+            let prijs = document.getElementById("prijsInvoer").value;
+            let aantalProducten = document.getElementById("aantalProductenInvoer").value;
+            
+            if (prijs == "" || aantalProducten == "")
+            {
+                document.getElementById("totaalPrijs").innerHTML = "Ongeldige waarde(s)<br>Reden: een of beide waardes is leeg";
+            }
+            else if (isNaN(prijs) || isNaN(aantalProducten))
+            {
+                document.getElementById("totaalPrijs").innerHTML = "Ongeldige waarde(s)<br>Reden: een of beide waardes is niet een getal";
+            }
+            else if (parseFloat(prijs) < 0 || parseFloat(aantalProducten) < 0)
+            {
+                document.getElementById("totaalPrijs").innerHTML = "Ongeldige waarde(s)<br>Reden: een of beide waardes is onder de nul";
+            }
+            else
+            {
+                let totaal = parseFloat(prijs) * parseFloat(aantalProducten);
+                document.getElementById("totaalPrijs").innerHTML = "Totaalprijs: € " + totaal.toFixed(2);
+            }
+        }
+    </script>
+</head>
+<body>
+    Prijs van het artikel: € <input type="text" id="prijsInvoer"/><br><br>
+    Aantal artikelen: <input type="text" id="aantalProductenInvoer"/><br><br>
+    <button id="knop" onclick="totaalPrijsBerekenen()">Bereken</button>
+    <hr>
+    <div id="totaalPrijs"></div>
+
+    <style>
+        body{
+            border: 2px solid black;
+            width: 350px;
+            padding: 5px;
+        }
+    </style>
+<br><a href="../../index.html"><button>Terug naar opdrachten</button></a>
+</body>
+</html>

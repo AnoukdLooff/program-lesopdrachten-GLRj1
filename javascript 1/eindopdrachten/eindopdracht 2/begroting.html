@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Begroting</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <script>
+        function begrotingBerekenen()
+        {
+            let buget = 330000000000;
+            let kosten = 0;
+            let ministeries = [
+                { name: "algemeen", value: parseInt(document.getElementById("algemeen").value) },
+                { name: "binnenlands", value: parseInt(document.getElementById("binnenlands").value) },
+                { name: "buitenlands", value: parseInt(document.getElementById("buitenlands").value) },
+                { name: "defensie", value: parseInt(document.getElementById("defensie").value) },
+                { name: "economie", value: parseInt(document.getElementById("economie").value )},
+                { name: "financiën", value: parseInt(document.getElementById("financiën").value) },
+                { name: "infrastructuur", value: parseInt(document.getElementById("infrastructuur").value) },
+                { name: "justitie", value: parseInt(document.getElementById("justitie").value) },
+                { name: "klimaat", value: parseInt(document.getElementById("klimaat").value) },
+                { name: "landbouw", value: parseInt(document.getElementById("landbouw").value) },
+                { name: "onderwijs", value: parseInt(document.getElementById("onderwijs").value) },
+                { name: "sociaal", value: parseInt(document.getElementById("sociaal").value) },
+                { name: "volksgezondheid", value: parseInt(document.getElementById("volksgezondheid").value) },
+                { name: "volkshuisvesting", value: parseInt(document.getElementById("volkshuisvesting").value) }
+            ];
+
+            for (let i = 0; i < ministeries.length; i ++)
+            {
+                if (!isNaN(ministeries[i]))
+                {
+                    kosten += ministeries[i].value
+                }
+                else 
+                {
+                    document.getElementById("uitkomst").innerHTML = "Ongeldige waarde(s)";
+                }
+            }
+            let uitkomst = buget - kosten;
+            document.getElementById("uitkomst").innerHTML = "Er is nog €" + uitkomst + " euro over";
+
+       
+       }
+    </script>
+</head>
+<body>
+    Ministerie van Algemene Zaken: <input type="text" id="algemeen"/><br><br>
+
+    Ministerie van Binnenlandse Zaken en Koninkrijksrelaties: <input type="text" id="binnenlands"/><br><br>
+
+    Ministerie van Buitenlandse Zaken: <input type="text" id="buitenlands"/><br><br>
+
+    Ministerie van Defensie: <input type="text" id="defensie"/><br><br>
+
+    Ministerie van Economische Zaken: <input type="text" id="economie"/><br><br>
+
+    Ministerie van Financiën: <input type="text" id="financiën"/><br><br>
+
+    Ministerie van Infrastructuur en Waterstaat: <input type="text" id="infrastructuur"/><br><br>
+
+    Ministerie van Justitie en Veiligheid: <input type="text" id="justitie"/><br><br>
+
+    Ministerie van Klimaat en Groene Groei: <input type="text" id="klimaat"/><br><br>
+
+    Ministerie van Landbouw, Visserij, Voedselzekerheid en Natuur: <input type="text" id="landbouw"/><br><br>
+
+    Ministerie van Onderwijs, Cultuur en Wetenschap: <input type="text" id="onderwijs"/><br><br>
+
+    Ministerie van Sociale Zaken en Werkgelegenheid: <input type="text" id="sociaal"/><br><br>
+
+    Ministerie van Volksgezondheid, Welzijn en Sport: <input type="text" id="volksgezondheid"/><br><br>
+
+    Ministerie van Volkshuisvesting en Ruimtelijke Ordening: <input type="text" id="volkshuisvesting"/><br><br>
+
+    <button onclick="begrotingBerekenen()">Bereken Begroting</button><br><br>
+    <div id="uitkomst"></div><br><br>
+
+    <br><a href="../../index.html"><button>Terug naar opdrachten</button></a>
+</body>
+</html>

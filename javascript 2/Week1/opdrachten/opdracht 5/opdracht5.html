@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cirkels</title>
+</head>
+<body>
+    <script type="text/javascript">
+        window.onload = function(){
+            const canvas = document.createElement("canvas");
+            canvas.setAttribute('width', 1000)
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = 'rgb(0, 255, 0)';
+            ctx.beginPath();
+            let x = 0;
+            for (let i = 1; i <= 10; i++) {
+                ctx.arc(100 + x, 75, 9 * (0.5 * i), 0, 2 * Math.PI);
+                x += 90;
+            }
+            ctx.fill();
+            document.body.appendChild(canvas);
+        }
+    </script>
+</body>
+</html>
